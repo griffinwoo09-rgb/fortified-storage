@@ -22,7 +22,7 @@ import net.fabricmc.fabric.api.menu.v1.ExtendedMenuType;
 import net.minecraft.core.Registry;
 import net.minecraft.core.cauldron.CauldronInteractions;
 import net.minecraft.core.component.DataComponents;
-import net.minecraft.core.dispenser.ShulkerBoxDispenseBehavior;
+import net.minecraft.core.dispenser.DispenseBehaviorIds;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
@@ -41,7 +41,6 @@ import net.minecraft.world.item.ItemUtils;
 import net.minecraft.world.item.component.ItemContainerContents;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.DispenserBlock;
 import net.minecraft.world.level.block.LayeredCauldronBlock;
 import net.minecraft.world.level.block.ShulkerBoxBlock;
 import net.minecraft.world.level.block.entity.BlockEntityType;
@@ -127,7 +126,6 @@ public final class ModContent {
 			UPGRADE_KITS.values().forEach(output::accept));
 		for (Block[] colors : SHULKERS.values()) {
 			for (Block box : colors) {
-				DispenserBlock.registerBehavior(box, new ShulkerBoxDispenseBehavior());
 				if (((ShulkerBoxBlock) box).getColor() != null) {
 					CauldronInteractions.WATER.put(box.asItem(), ModContent::washShulkerBox);
 				}
@@ -186,7 +184,7 @@ public final class ModContent {
 		String name = tier.getSerializedName() + (color == null ? "" : "_" + color.getSerializedName()) + "_shulker_box";
 		// Same as vanilla's shulkerBoxProperties, with the tier's strength.
 		BlockBehaviour.Properties properties = properties(tier)
-			.mapColor(color == null ? MapColor.COLOR_PURPLE : color == DyeColor.PURPLE ? MapColor.TERRACOTTA_PURPLE : color.getMapColor())
+			.mapColor(color == null ? MapColor.COLOR_PURPLE : color == DyeColor.PURPLE ? MapColor.TERRACOTTA_PURPLE : MapColor.DYE_TO_DEFAULT_COLOR.pick(color))
 			.forceSolidOn()
 			.dynamicShape()
 			.noOcclusion()
@@ -205,7 +203,7 @@ public final class ModContent {
 			.useBlockDescriptionPrefix()
 			.component(DataComponents.CONTAINER, ItemContainerContents.EMPTY);
 		if (singleStack) {
-			itemProperties.stacksTo(1);
+			itemProperties.stacksTo(1).dispensed(DispenseBehaviorIds.SHULKER_BOX); // singleStack is only used for shulker boxes
 		}
 		if (tier.fireImmune) {
 			itemProperties.fireResistant(); // also makes the item float in lava

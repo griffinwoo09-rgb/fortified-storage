@@ -6,7 +6,7 @@ import com.griffin.fortifiedstorage.menu.FortifiedContainerMenu.GridSlot;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.client.input.MouseButtonEvent;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.Mth;
@@ -94,7 +94,7 @@ public class FortifiedContainerScreen extends AbstractContainerScreen<FortifiedC
 	}
 
 	private void setScroll(int value) {
-		int clamped = Mth.clamp(value, 0, layout.rows() - layout.visibleRows());
+		int clamped = Math.clamp(value, 0, layout.rows() - layout.visibleRows());
 		if (clamped != scroll) {
 			scroll = clamped;
 			layoutSlots();
@@ -102,8 +102,8 @@ public class FortifiedContainerScreen extends AbstractContainerScreen<FortifiedC
 	}
 
 	@Override
-	public void extractBackground(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
-		super.extractBackground(graphics, mouseX, mouseY, partialTick);
+	public void extractBackground(GuiGraphicsExtractor graphics) {
+		super.extractBackground(graphics);
 		drawPanel(graphics, leftPos, topPos, imageWidth, imageHeight);
 		for (Slot slot : menu.slots) {
 			if (!(slot instanceof GridSlot grid) || grid.visible) {
@@ -118,7 +118,7 @@ public class FortifiedContainerScreen extends AbstractContainerScreen<FortifiedC
 			int height = layout.visibleRows() * S;
 			blit(graphics, x, y, 7, 17, 14, height, S, S); // sunken track, stretched from the same slot cell
 			int thumbY = y + 1 + (int) ((height - THUMB_HEIGHT - 2) * (scroll / (float) (layout.rows() - layout.visibleRows())));
-			graphics.blitSprite(RenderPipelines.GUI_TEXTURED, SCROLLER, x + 1, thumbY, 12, THUMB_HEIGHT);
+			graphics.blitSprite(GuiPipeline.TEXTURED, SCROLLER, x + 1, thumbY, 12, THUMB_HEIGHT);
 		}
 	}
 
@@ -139,7 +139,7 @@ public class FortifiedContainerScreen extends AbstractContainerScreen<FortifiedC
 	}
 
 	private static void blit(GuiGraphicsExtractor g, int x, int y, int u, int v, int w, int h, int srcW, int srcH) {
-		g.blit(RenderPipelines.GUI_TEXTURED, PANEL, x, y, u, v, w, h, srcW, srcH, 256, 256);
+		g.blit(GuiPipeline.TEXTURED, PANEL, x, y, u, v, w, h, srcW, srcH, 256, 256);
 	}
 
 	private int barX() {

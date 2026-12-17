@@ -79,7 +79,7 @@ public class FortifiedChestBlock extends ChestBlock implements TieredStorage {
 
 	@Override
 	protected int ownSignal(BlockState state, BlockGetter level, BlockPos pos) {
-		return trapped && level.getBlockEntity(pos) instanceof FortifiedChestBlockEntity chest ? Mth.clamp(chest.openerCount(), 0, 15) : 0;
+		return trapped && level.getBlockEntity(pos) instanceof FortifiedChestBlockEntity chest ? Math.clamp(chest.openerCount(), 0, 15) : 0;
 	}
 
 	@Override

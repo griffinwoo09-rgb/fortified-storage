@@ -130,7 +130,7 @@ public class FortifiedContainerMenu extends AbstractContainerMenu {
 		public boolean visible = true;
 
 		public GridSlot(Container container, int slot, int column, int row, boolean shulker) {
-			super(container, slot, 8 + column * SLOT, GRID_TOP + row * SLOT);
+			super(container, slot, 8 + column * SLOT, GRID_TOP + row * SLOT, Slot.Section.CONTAINER);
 			this.column = column;
 			this.row = row;
 			this.shulker = shulker;

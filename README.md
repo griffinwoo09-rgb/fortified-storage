@@ -1,6 +1,6 @@
 # Fortified Storage
 
-A Fabric mod for Minecraft Java **26.3** that adds bigger chests, trapped chests, barrels and shulker boxes in four metal tiers. Their textures are **generated from your active resource packs**, so they match Faithful or any other pack without that pack knowing this mod exists.
+A Fabric mod for Minecraft Java **26.4.1** that adds bigger chests, trapped chests, barrels and shulker boxes in four metal tiers. Their textures are **generated from your active resource packs**, so they match Faithful or any other pack without that pack knowing this mod exists.
 
 ## Tiers
 
@@ -150,4 +150,4 @@ To regenerate the masks:
 java tools/GenMasks.java src/main/resources/assets/fortified_storage/textures/mask
 ```
 
-Versions: Minecraft 26.3, Fabric Loader 0.20.1, Fabric API 0.166.2+26.3, Loom 1.19.4, Gradle 9.8.1.
+Versions: Minecraft 26.4.1, Fabric Loader 0.20.1, Fabric API 0.169.5+26.4.1, Loom 1.20.2, Gradle 9.9.4.

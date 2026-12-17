@@ -5,17 +5,19 @@ import net.minecraft.tags.TagKey;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.util.StringRepresentable;
 import net.minecraft.world.item.Item;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.world.level.block.sounds.BlockSoundSet;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.material.MapColor;
 import org.jspecify.annotations.Nullable;
 
 /** Every tier number lives here. Nothing else hard-codes slot counts. */
 public enum StorageTier implements StringRepresentable {
 	//        name        rows cols hardness blast   fireImmune trimShade material tag
-	IRON     ("iron",      6,   9,   5.0F,    6.0F,   false,     1.00F,    "ingots/iron",      SoundType.METAL, MapColor.METAL),
-	GOLD     ("gold",      9,   9,   3.0F,    6.0F,   false,     1.00F,    "ingots/gold",      SoundType.METAL, MapColor.GOLD),
-	DIAMOND  ("diamond",   10,  12,  5.0F,    6.0F,   false,     1.00F,    "gems/diamond",     SoundType.METAL, MapColor.DIAMOND),
-	NETHERITE("netherite", 11,  15,  50.0F,   1200.0F, true,     0.85F,    "ingots/netherite", SoundType.NETHERITE_BLOCK, MapColor.COLOR_BLACK);
+	IRON     ("iron",      6,   9,   5.0F,    6.0F,   false,     1.00F,    "ingots/iron",      BlockSoundSets.METAL, MapColor.METAL),
+	GOLD     ("gold",      9,   9,   3.0F,    6.0F,   false,     1.00F,    "ingots/gold",      BlockSoundSets.METAL, MapColor.GOLD),
+	DIAMOND  ("diamond",   10,  12,  5.0F,    6.0F,   false,     1.00F,    "gems/diamond",     BlockSoundSets.METAL, MapColor.DIAMOND),
+	NETHERITE("netherite", 11,  15,  50.0F,   1200.0F, true,     0.85F,    "ingots/netherite", BlockSoundSets.NETHERITE_BLOCK, MapColor.COLOR_BLACK);
 
 	private final String name;
 	public final int rows;
@@ -26,10 +28,10 @@ public enum StorageTier implements StringRepresentable {
 	/** Brightness multiplier applied to the metal trim when compositing textures. */
 	public final float trimShade;
 	public final TagKey<Item> material;
-	public final SoundType sound;
+	public final ResourceKey<BlockSoundSet> sound;
 	public final MapColor mapColor;
 
-	StorageTier(String name, int rows, int columns, float hardness, float blastResistance, boolean fireImmune, float trimShade, String materialTag, SoundType sound, MapColor mapColor) {
+	StorageTier(String name, int rows, int columns, float hardness, float blastResistance, boolean fireImmune, float trimShade, String materialTag, ResourceKey<BlockSoundSet> sound, MapColor mapColor) {
 		this.name = name;
 		this.rows = rows;
 		this.columns = columns;
